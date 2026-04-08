@@ -9,7 +9,7 @@ const DEFAULT_LONGITUDE = 10;
 const DEFAULT_LATITUDE = 30;
 const DEFAULT_ZOOM = 1.5;
 
-const DEFAULT_MAP_STYLE = 'https://demotiles.maplibre.org/style.json';
+const DEFAULT_MAP_STYLE = 'https://tiles.stadiamaps.com/styles/alidade_smooth_dark.json?api_key=TA_CLE';
 
 const STRATEGIC_POINTS_SOURCE_ID = 'strategic-points';
 const STRATEGIC_POINTS_LAYER_ID = 'strategic-points-circle';
