@@ -229,6 +229,9 @@ lerna-debug.log*
 
 # Outils & frameworks courants
 .vite/
+# Rechargement de config Vite (fichier temporaire à la racine du package)
+vite.config.*.timestamp-*
+
 .turbo/
 .next/
 .nuxt/
@@ -243,6 +246,13 @@ coverage/
 *.lcov
 .eslintcache
 .stylelintcache
+.vitest/
+
+# Playwright (si ajouté plus tard)
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
 
 # Variables d’environnement locales (fichiers supplémentaires au-delà de .env)
 .env.local
@@ -254,3 +264,48 @@ coverage/
 # Déploiement / hébergeurs front
 .vercel
 .netlify
+
+# -----------------------------------------------------------------------------
+# Docker & Compose (overrides locaux, secrets)
+# -----------------------------------------------------------------------------
+
+docker-compose.override.yml
+compose.override.yml
+*.env.docker
+
+# -----------------------------------------------------------------------------
+# Système d’exploitation & éditeurs
+# -----------------------------------------------------------------------------
+
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# JetBrains / PyCharm / WebStorm
+.idea/
+
+# VS Code — garder les recommandations d’extensions versionnées si besoin
+.vscode/*
+!.vscode/extensions.json
+
+# Vim / backup
+*.swp
+*.swo
+*~
+
+# -----------------------------------------------------------------------------
+# Yarn Berry (si migration depuis npm)
+# -----------------------------------------------------------------------------
+
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
