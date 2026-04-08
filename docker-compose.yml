@@ -16,7 +16,9 @@ services:
       - "5173:5173"
     volumes:
       - ./apps-frontend:/app
-      - /app/node_modules # Protège les modules installés dans le container
+      # Volume anonyme : node_modules du conteneur (pas le host). Le Dockerfile lance npm install au démarrage
+      # pour suivre package.json monté depuis l’hôte. Si besoin de repartir à zéro : rm -sf + build --no-cache frontend.
+      - /app/node_modules
     depends_on:
       - backend
     stdin_open: true # Permet de garder le container interactif
