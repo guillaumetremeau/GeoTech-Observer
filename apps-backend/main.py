@@ -33,3 +33,22 @@ def get_infrastructure():
         "focus_city": "Marseille (Hub Stratégique)",
         "items": cables
     }
+
+@app.get("/api/geo/points")
+async def get_strategic_points():
+    # Format GeoJSON standard
+    return {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"name": "Détroit de Gibraltar", "importance": "Haute"},
+                "geometry": {"type": "Point", "coordinates": [-5.61, 35.94]}
+            },
+            {
+                "type": "Feature",
+                "properties": {"name": "Canal de Suez", "importance": "Critique"},
+                "geometry": {"type": "Point", "coordinates": [32.34, 30.58]}
+            }
+        ]
+    }

@@ -17,3 +17,14 @@ export interface InfraData {
   focus_city: string;
   items: Cable[];
 }
+
+export interface StrategicPoints {
+  type: string;
+  features: Feature[];
+}
+
+export interface Feature {
+  type: string;
+  properties: { name: string; importance: string };
+  geometry: { type: string; coordinates: number[] };
+}
