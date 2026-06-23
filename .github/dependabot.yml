@@ -1,0 +1,31 @@
+version: 2
+updates:
+  # Backend Python (FastAPI)
+  - package-ecosystem: "pip"  # Écosystème Python
+    directory: "/apps-backend"  # Dossier contenant requirements.txt
+    schedule:
+      interval: "weekly"  # Fréquence : daily, weekly, monthly
+    open-pull-requests-limit: 5  # Max 5 PR ouvertes en même temps
+    labels:
+      - "backend"
+      - "dependencies"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+
+  # Frontend Node.js (React/Vite)
+  - package-ecosystem: "npm"  # Écosystème Node.js
+    directory: "/apps-frontend"  # Dossier contenant package.json
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "frontend"
+      - "dependencies"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    # Optionnel : Ignorer certaines dépendances (ex: tests)
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]  # Ignore les mises à jour majeures (breaking changes)
